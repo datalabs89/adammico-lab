@@ -1,6 +1,6 @@
 # Agentic Tools for the Tableau Workflow
 
-A collection of Claude skills built around Tableau MCP to help practitioners design dashboards, author calculations, generate synthetic data, evaluate visualizations, document analytics assets, improve governance, and build judgment through practice.
+A collection of Claude skills built around Tableau MCP to help practitioners discover existing content, design dashboards, author calculations, generate synthetic data, evaluate visualizations, document analytics assets, improve governance, and build judgment through practice.
 
 I've spent over a decade building Tableau content and helping teams get better at it. These tools represent what I kept wishing existed: structured, repeatable approaches to the parts of the workflow that eat up time or fall through the cracks.
 
@@ -9,13 +9,16 @@ Each skill runs inside Claude Desktop with Tableau MCP connected. You describe w
 ---
 
 ## The Workflow
+
 ```
-DATA ──→ DESIGN ──→ BUILD ──→ REVIEW ──→ DOCUMENT ──→ GOVERN
-                          ↑
-                        LEARN (judgment across all stages)
+DISCOVER ──→ DATA ──→ DESIGN ──→ BUILD ──→ REVIEW ──→ DOCUMENT ──→ GOVERN
+                                       ↑
+                                     LEARN (judgment across all stages)
 ```
+
 | Stage | Tool | What it does |
 |-------|------|-------------|
+| **Discover** | [Content Compass](https://github.com/adammico-lab/Tableau-Content-Compass-BETA) | Find existing Tableau content by topic. Ask a business question, get scored matches with direct links across views, datasources, and Pulse metrics |
 | **Data** | [Hyper Synthetic Forge](https://github.com/adammico-lab/hyper-synthetic-forge) | Generate realistic synthetic datasets from schemas, profiles, or plain-language descriptions |
 | **Data** | [Data Quality Sentinel](https://github.com/adammico-lab/Tableau-Data-Quality-Sentinel-BETA) | Profile datasources for naming violations, type mismatches, metadata gaps, and schema hygiene |
 | **Design** | [Tableau Dashboard Blueprint](https://github.com/adammico-lab/Tableau-Dashboard-Blueprint-BETA) | Recommend chart types, layout, filters, colors, and interaction design before you build |
@@ -37,6 +40,7 @@ DATA ──→ DESIGN ──→ BUILD ──→ REVIEW ──→ DOCUMENT ──
 - Access to a Tableau Cloud or Tableau Server site
 
 ### Install any skill
+
 1. Clone or download the repository for the skill you want.
 2. Copy the skill folder into your Claude skills directory.
 3. Restart Claude Desktop.
@@ -49,6 +53,7 @@ DATA ──→ DESIGN ──→ BUILD ──→ REVIEW ──→ DOCUMENT ──
 
 | Situation | Start here |
 |-----------|-----------|
+| Not sure what already exists | Content Compass. Describe what you're looking for in plain language, and it searches your site's views, datasources, and Pulse metrics. Returns scored results with direct links so you can click straight through to the content. |
 | Building something new | Dashboard Blueprint. Give it your datasource and business questions, and it will recommend what to build before you open a worksheet. |
 | Have existing dashboards | VizCritique Pro. Point it at a published view and get a structured evaluation with specific fixes. |
 | Need test data | Hyper Synthetic Forge. Describe what you need or point it at an existing datasource to clone. |
@@ -58,8 +63,10 @@ DATA ──→ DESIGN ──→ BUILD ──→ REVIEW ──→ DOCUMENT ──
 ---
 
 ## Maturity
+
 | Tool | Status | Version |
 |------|--------|---------|
+| Content Compass | Public Beta | v2.0 |
 | VizCritique Pro | Public Beta | v1.1 |
 | Hyper Synthetic Forge | Public Beta | v3.0 |
 | Calc Engine | Public Beta | v1.1 |
@@ -77,6 +84,8 @@ All tools are functional and actively used, but APIs, scoring methodologies, and
 ## How These Work Together
 
 These aren't isolated utilities. They're designed to hand off to each other across the workflow:
+
+- **Content Compass** finds what already exists before you build, so you don't duplicate work. When it finds a gap, it hands off to **Dashboard Blueprint** to design what's missing.
 - **Data Quality Sentinel** flags field issues before you build, so **Dashboard Blueprint** starts with clean inputs.
 - **Dashboard Blueprint** produces a design spec that **Calc Engine** can reference when authoring calculations.
 - **VizCritique Pro** identifies what to fix after you build, giving you a prioritized punch list.
@@ -89,8 +98,10 @@ These aren't isolated utilities. They're designed to hand off to each other acro
 ## Data Access and Permissions
 
 These tools interact with your Tableau environment through MCP. Here's what each one reads:
+
 | Tool | Metadata | Rendered Images | Aggregate Values | Row-Level Data | Writes to Tableau |
 |------|----------|-----------------|------------------|----------------|-------------------|
+| Content Compass | Yes | No | No | No | No |
 | Dashboard Blueprint | Yes | No | No | No | No |
 | VizCritique Pro | Yes | Yes | No | No | No |
 | Hyper Synthetic Forge | Yes | No | Yes (for profiling) | No | No |
