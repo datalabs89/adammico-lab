@@ -35,8 +35,8 @@ DISCOVER ──→ DATA ──→ DESIGN ──→ BUILD ──→ REVIEW ──
 
 ### Prerequisites
 
-- Claude Desktop with agent mode enabled
-- Tableau MCP installed and authenticated
+- [Cowork/Claude Desktop](https://claude.com/product/cowork) with agent mode enabled
+- [Tableau MCP](https://github.com/tableau/tableau-mcp) installed and authenticated
 - Access to a Tableau Cloud or Tableau Server site
 
 ### Install any skill
